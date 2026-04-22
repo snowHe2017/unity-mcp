@@ -107,7 +107,7 @@ namespace MCPForUnity.Editor.Services
 
         /// <summary>
         /// HTTP transport scope: "local" or "remote".
-        /// Default: empty string
+        /// Default: "local"
         /// </summary>
         public string HttpTransportScope => _httpTransportScope;
 
@@ -136,7 +136,7 @@ namespace MCPForUnity.Editor.Services
             _httpBaseUrl = EditorPrefs.GetString(EditorPrefKeys.HttpBaseUrl, string.Empty);
             _httpRemoteBaseUrl = EditorPrefs.GetString(EditorPrefKeys.HttpRemoteBaseUrl, string.Empty);
             _claudeCliPathOverride = EditorPrefs.GetString(EditorPrefKeys.ClaudeCliPathOverride, string.Empty);
-            _httpTransportScope = EditorPrefs.GetString(EditorPrefKeys.HttpTransportScope, string.Empty);
+            _httpTransportScope = EditorPrefs.GetString(EditorPrefKeys.HttpTransportScope, "local");
             _unitySocketPort = EditorPrefs.GetInt(EditorPrefKeys.UnitySocketPort, 0);
         }
 
@@ -309,7 +309,7 @@ namespace MCPForUnity.Editor.Services
                     _claudeCliPathOverride = EditorPrefs.GetString(EditorPrefKeys.ClaudeCliPathOverride, string.Empty);
                     break;
                 case nameof(HttpTransportScope):
-                    _httpTransportScope = EditorPrefs.GetString(EditorPrefKeys.HttpTransportScope, string.Empty);
+                    _httpTransportScope = EditorPrefs.GetString(EditorPrefKeys.HttpTransportScope, "local");
                     break;
                 case nameof(UnitySocketPort):
                     _unitySocketPort = EditorPrefs.GetInt(EditorPrefKeys.UnitySocketPort, 0);
